@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scegli il giorno per lo spettacolo delle bolle!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            max-width: 500px; 
+            margin: 0 auto; 
+            padding: 40px 20px;
+            background-color: #fafafa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .step { 
+            display: none; 
+            text-align: center;
+        }
+        
+        .active { 
+            display: block; 
+        }
+        
+        h1 {
+            font-weight: 600;
+            font-size: 24px;
+            margin-bottom: 30px;
+            color: #2c5530;
+            line-height: 1.4;
+        }
+        
+        h2 {
+            font-weight: 500;
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #2c5530;
+        }
+        
+        p {
+            margin-bottom: 20px;
+            color: #666;
+            font-size: 16px;
+        }
+        
+        button { 
+            padding: 12px 30px; 
+            margin: 15px 0;
+            cursor: pointer; 
+            background-color: #2c5530;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover { 
+            background-color: #1e3a23;
+            transform: translateY(-2px);
+        }
+        
+        .option { 
+            padding: 18px; 
+            margin: 12px 0;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            cursor: pointer;
+            background-color: white;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            font-weight: 500;
+        }
+        
+        .option:hover { 
+            border-color: #2c5530;
+            background: #f8fff9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(44, 85, 48, 0.1);
+        }
+        
+        input { 
+            padding: 12px 16px;
+            margin: 15px 0;
+            width: 100%;
+            max-width: 300px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #2c5530;
+        }
+        
+        .photo-container {
+            margin: 30px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+        
+        .photo-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .results-section {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <!-- STEP 1: Inserimento nome -->
+    <div id="step1" class="step active">
+        <h1>🎪 Spettacolo delle Bolle 🎪</h1>
+        
+        <div class="photo-container">
+            <img src="gava.jpg" alt="Spettacolo di bolle">
+        </div>
+        
+        <h2>Benvenuto nel sondaggio!</h2>
+        <p>Inserisci il tuo nome per votare la data preferita</p>
+        
+        <input type="text" id="userName" placeholder="Il tuo nome">
+        <br>
+        <button onclick="saveName()">Continua al Sondaggio</button>
+
+        <!-- 🔥 QUI SOTTO IL NUOVO PULSANTE ORGANIZZATORE -->
+        <br><br>
+        <button onclick="viewResults()" style="background-color: #8B4513;">
+            🔒 Vedi risultati (solo organizzatore)
+        </button>
+    </div>
+
+    <!-- STEP 2: Sondaggio -->
+    <div id="step2" class="step">
+        <h1>🎪 Scegli il giorno per lo spettacolo delle bolle! 🎪</h1>
+        
+        <div class="photo-container">
+            <img src="gava.jpg" alt="Spettacolo di bolle">
+        </div>
+        
+        <p>Seleziona la tua preferenza:</p>
+        <div id="optionsContainer"></div>
+    </div>
+
+    <!-- STEP 3: Conferma voto -->
+    <div id="step3" class="step">
+        <h1>🎪 Grazie per aver votato! 🎪</h1>
+        
+        <div class="photo-container">
+            <img src="gava.jpg" alt="Spettacolo di bolle">
+        </div>
+        
+        <p>La tua preferenza è stata registrata</p>
+        <button onclick="goToWelcome()">Torna alla home</button>
+    </div>
+
+    <!-- STEP 4: Risultati (solo admin) -->
+    <div id="step4" class="step">
+        <h1>🎪 Risultati Sondaggio 🎪</h1>
+        
+        <div class="photo-container">
+            <img src="gava.jpg" alt="Spettacolo di bolle">
+        </div>
+        
+        <div class="results-section">
+            <div id="resultsContainer"></div>
+        </div>
+        
+        <button onclick="exportToExcel()">📊 Scarica risultati Excel</button>
+		<button onclick="resetVotes()" style="background-color: #d9534f;">🗑️ Azzera tutti i voti</button>
+		<button onclick="resetEverything()" style="background-color: #ff4444;">⚠️ Reset Completo</button>
+        <button onclick="resetPoll()">Torna al sondaggio</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
