@@ -2,7 +2,7 @@
 const sondaggioConfig = {
     title: "Scegli il giorno per lo spettacolo delle bolle!",
     options: ["Giovedì", "Venerdì", "Weekend", "Altro"],
-    adminPassword: "bolle123"
+    adminPassword: "GianniGianni98"
 };
 
 let currentUser = "";
@@ -222,4 +222,5 @@ function goToWelcome() {
 // Inizializzazione
 document.getElementById('userName').addEventListener('keypress', function(e) {
     if (e.key === 'Enter') saveName();
+
 });
